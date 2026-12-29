@@ -15,6 +15,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { GithubIcon } from '@/components/icons/GithubIcon';
+import { XivigLogo } from '@/components/icons/XivigLogo';
 import { Button } from '@/components/ui/Button';
 import { useExpenses } from '@/hooks/useExpenses';
 import {
@@ -246,7 +247,7 @@ export function LandingPage() {
                   {/* Mini Navy Sidebar */}
                   <div className="col-span-3 hidden flex-col gap-2 bg-[#101b33] p-3 text-slate-400 sm:flex dark:bg-[#0e0f14]">
                     <div className="mb-2 flex items-center gap-1.5 px-1 text-[11px] font-bold text-white">
-                      <span className="h-2 w-2 rounded-full bg-brand-500" />
+                      <XivigLogo size="sm" className="h-4 w-4" />
                       XIVIG
                     </div>
                     <div className="rounded-md bg-brand-600/25 px-2 py-1.5 text-[11px] font-semibold text-white">

@@ -9,10 +9,10 @@ import {
   PieChart,
   ReceiptText,
   ShieldCheck,
-  Wallet,
   X,
 } from 'lucide-react';
 import { CurrencySelector } from '@/components/CurrencySelector';
+import { XivigLogo } from '@/components/icons/XivigLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/Button';
 import { useExpenses } from '@/hooks/useExpenses';
@@ -107,9 +107,7 @@ export function AdminLayout() {
             )}
             title="Back to Front Page"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm shadow-brand-600/40">
-              <Wallet className="h-5 w-5" aria-hidden="true" />
-            </span>
+            <XivigLogo size="md" />
             {!collapsed && (
               <span className="truncate text-base font-extrabold tracking-tight">
                 XIVIG<span className="text-brand-400">Expense</span>

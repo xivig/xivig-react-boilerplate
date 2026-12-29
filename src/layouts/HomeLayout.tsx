@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
-import { LayoutGrid, Menu, Wallet, X } from 'lucide-react';
+import { LayoutGrid, Menu, X } from 'lucide-react';
 import { CurrencySelector } from '@/components/CurrencySelector';
 import { GithubIcon } from '@/components/icons/GithubIcon';
+import { XivigLogo } from '@/components/icons/XivigLogo';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/Button';
 
@@ -27,9 +28,7 @@ export function HomeLayout() {
             to="/"
             className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm shadow-brand-600/30">
-              <Wallet className="h-5 w-5" aria-hidden="true" />
-            </span>
+            <XivigLogo size="md" />
             <span>
               XIVIG<span className="text-brand-600 dark:text-brand-400">Expense</span>
             </span>
@@ -156,7 +155,7 @@ export function HomeLayout() {
       <footer className="border-t border-slate-200 bg-[#f1f5f9] py-10 dark:border-white/10 dark:bg-[#06080b]">
         <div className="container mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-600 sm:flex-row sm:px-6 dark:text-slate-400">
           <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-            <Wallet className="h-4 w-4 text-brand-600" aria-hidden="true" />
+            <XivigLogo size="sm" />
             <span>XIVIG Expense</span>
           </div>
           <p className="text-xs">
