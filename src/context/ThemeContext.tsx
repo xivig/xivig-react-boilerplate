@@ -1,4 +1,11 @@
-import React, { createContext, useEffect, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import type { Theme } from '@/types';
 
 interface ThemeContextType {
@@ -12,50 +19,58 @@ export const ThemeContext = createContext<ThemeContextType | undefined>(undefine
 
 const STORAGE_KEY = 'xivig-theme';
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'system';
-    return (localStorage.getItem(STORAGE_KEY) as Theme) || 'system';
-  });
+function getSystemTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'system';
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark' || saved === 'system') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors (e.g. restricted privacy contexts)
+  }
+  return 'system';
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(getSystemTheme);
+
+  const resolvedTheme = theme === 'system' ? systemTheme : theme;
 
   useEffect(() => {
-    const root = document.documentElement;
-
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    const updateResolvedTheme = () => {
-      const isDark = theme === 'dark' || (theme === 'system' && mediaQuery.matches);
-      setResolvedTheme(isDark ? 'dark' : 'light');
-
-      if (isDark) {
-        root.classList.add('dark');
-      } else {
-        root.classList.remove('dark');
-      }
-    };
-
-    updateResolvedTheme();
-
-    const handleChange = () => {
-      if (theme === 'system') {
-        updateResolvedTheme();
-      }
+    const handleChange = (event: MediaQueryListEvent) => {
+      setSystemTheme(event.matches ? 'dark' : 'light');
     };
 
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [theme]);
+  }, []);
 
-  const handleSetTheme = (newTheme: Theme) => {
-    localStorage.setItem(STORAGE_KEY, newTheme);
-    setTheme(newTheme);
-  };
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+  }, [resolvedTheme]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme: handleSetTheme, resolvedTheme }}>
-      {children}
-    </ThemeContext.Provider>
+  const setTheme = useCallback((newTheme: Theme) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, newTheme);
+    } catch {
+      // Ignore storage access errors
+    }
+    setThemeState(newTheme);
+  }, []);
+
+  const value = useMemo(
+    () => ({ theme, setTheme, resolvedTheme }),
+    [theme, setTheme, resolvedTheme]
   );
+
+  return <ThemeContext value={value}>{children}</ThemeContext>;
 }
